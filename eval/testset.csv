@@ -1,0 +1,6 @@
+﻿qid,question,gold_chunk_ids,difficulty,note
+1,二甲双胍的常用起始剂量是多少,sample#0000,easy,示例行-直接问-正式标注前删掉
+2,血糖高吃二甲双胍一开始吃多少,sample#0001,easy,示例行-口语问
+3,二甲双瓜 起始计量 一天几次,sample#0001,medium,示例行-带噪问-错别字
+4,老年糖尿病患者合并肾功能不全怎么调整二甲双胍剂量,sample#0000|sample#0001,hard,示例行-跨条款问
+5,二甲双胍有哪些禁忌症,,medium,示例行-待标-gold 留空
