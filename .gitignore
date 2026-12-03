@@ -3,5 +3,9 @@ __pycache__/
 *.pyc
 .env
 data/chunks/
+data/_discarded/
+data/_tmp_pdf/
+eval/retrieval_preview.txt
 results/*.csv
 .DS_Store
+data/raw/*.txt
