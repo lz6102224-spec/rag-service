@@ -1,6 +1,51 @@
 ﻿qid,question,gold_chunk_ids,difficulty,note
-1,二甲双胍的常用起始剂量是多少,pharmacotherapy#0569,easy,示例行-直接问-正式标注前删掉
-2,血糖高吃二甲双胍一开始吃多少,pharmacotherapy#0569,easy,示例行-口语问
-3,二甲双瓜 起始计量 一天几次,pharmacotherapy#0569,medium,示例行-带噪问-错别字
-4,老年糖尿病患者合并肾功能不全怎么调整二甲双胍剂量,pharmacotherapy#0569|pharmacotherapy#0570,hard,示例行-跨条款问
-5,二甲双胍有哪些禁忌症,pharmacotherapy#0570,hard,示例行-检索会漏掉-测出切片缺陷
+1,二甲双胍的常用起始剂量是多少,pharmacotherapy#0569,easy,直接问
+2,高血压患者合并糖尿病时的降压目标是多少,pharmacotherapy#0273,easy,直接问
+3,社区获得性肺炎的抗菌治疗原则是什么,pharmacotherapy#0336,easy,直接问
+4,支气管哮喘长期控制的首选药物是什么,pharmacotherapy#0350,easy,直接问
+5,甲状腺功能亢进症的抗甲状腺药物有哪些,pharmacotherapy#0554,easy,直接问
+6,痛风急性发作期首选什么药物治疗,pharmacotherapy#0585,easy,直接问
+7,心力衰竭患者使用利尿剂的目的是什么,pharmacotherapy#0308,easy,直接问
+8,他汀类药物的主要不良反应有哪些,pharmacotherapy#0299,easy,直接问
+9,肺结核初治的标准治疗方案是什么,pharmacotherapy#0366,easy,直接问
+10,骨质疏松症的药物选择原则是什么,pharmacotherapy#0578,easy,直接问
+11,肾功能减退患者使用抗菌药物如何调整剂量,pharmacotherapy#0177,easy,直接问
+12,氨基糖苷类抗生素的主要不良反应,pharmacotherapy#0151,easy,直接问
+13,抗菌药物联合用药的指征有哪些,pharmacotherapy#0183,easy,直接问
+14,硝酸甘油为什么采用舌下给药,pharmacotherapy#0026,easy,直接问
+15,ACEI类药物治疗心力衰竭的作用机制,pharmacotherapy#0311,easy,直接问
+16,β受体阻断剂在心力衰竭治疗中的使用原则,pharmacotherapy#0314,easy,直接问
+17,胃黏膜保护药包括哪些,pharmacotherapy#0387,medium,直接问
+18,消化性溃疡根除幽门螺杆菌的方案,pharmacotherapy#0393,medium,直接问
+19,缺铁性贫血的铁剂治疗原则,pharmacotherapy#0437,medium,直接问
+20,肾功能不全时选择药物应遵循什么原则,pharmacotherapy#0100,medium,直接问
+21,血糖高刚开始吃药吃多少,pharmacotherapy#0569,medium,口语问
+22,血压高到多少需要吃药,pharmacotherapy#0274,medium,口语问
+23,吃了降糖药还是降不下来怎么办,pharmacotherapy#0562,medium,口语问
+24,胃溃疡平时吃什么药,pharmacotherapy#0382,medium,口语问
+25,哮喘发作的时候喷什么药,pharmacotherapy#0346,medium,口语问
+26,痛风发作疼得厉害吃什么药管用,pharmacotherapy#0585,medium,口语问
+27,心衰用洋地黄要注意什么,pharmacotherapy#0319,medium,口语问
+28,血脂高一定要吃他汀吗,pharmacotherapy#0298,medium,口语问
+29,甲亢吃药要吃多久,pharmacotherapy#0556,medium,口语问
+30,结核病要吃药吃几个月,pharmacotherapy#0366,medium,口语问
+31,癫痫药要吃多久才能停,pharmacotherapy#0198,medium,口语问
+32,贫血吃什么补得快,pharmacotherapy#0437,medium,口语问
+33,老人吃降压药要注意什么,pharmacotherapy#0274,medium,口语问
+34,孕妇能用抗生素吗,pharmacotherapy#0176,medium,口语问
+35,肺结核会传染吗,pharmacotherapy#0373,medium,口语问
+36,二甲双瓜 起始计量 一天几次,pharmacotherapy#0569,hard,带噪问-错别字
+37,高血压 降压药 什么时候 吃 最好,pharmacotherapy#0274,hard,带噪问-空格分词
+38,阿司匹林 胃 出血 怎么 办,pharmacotherapy#0377,hard,带噪问-空格分词
+39,哮喘 激素 吸入 有 副作用 吗,pharmacotherapy#0351,hard,带噪问-空格分词
+40,痛风 别嘌醇 吃 多久 停药,pharmacotherapy#0588,hard,带噪问-空格分词
+41,保泰松 华法林 一起 吃 会 出血 吗,pharmacotherapy#0076,hard,带噪问-空格分词
+42,华法林 吃 什么 不能 吃,pharmacotherapy#0192,hard,带噪问-空格分词
+43,他订 类 药 肌肉 疼,pharmacotherapy#0299,hard,带噪问-错别字
+44,阿司匹林 哮喘 能 吃 吗,pharmacotherapy#0629,hard,带噪问-空格分词
+45,结核 药 吃 多久 能 停,pharmacotherapy#0366,hard,带噪问-空格分词
+46,老年糖尿病患者合并肾功能不全怎么调整二甲双胍剂量,pharmacotherapy#0569|pharmacotherapy#0570,hard,跨条款问
+47,高血压合并心力衰竭时的降压药选择,pharmacotherapy#0279|pharmacotherapy#0319,hard,跨条款问
+48,老年患者使用抗菌药物需要注意什么,pharmacotherapy#0177|pharmacotherapy#0179,hard,跨条款问
+49,哮喘患者同时有高血压，用降压药要注意什么,pharmacotherapy#0286|pharmacotherapy#0351,hard,跨条款问
+50,肝功能减退时哪些抗菌药物需要减量,pharmacotherapy#0179,hard,跨条款问
