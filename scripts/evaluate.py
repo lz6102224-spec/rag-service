@@ -19,9 +19,11 @@ from pathlib import Path
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app.core.config import settings  # noqa: E402
 from app.rag.embed import embed_texts  # noqa: E402
+from csvutil import load_rows  # noqa: E402
 
 SQL = """
 SELECT uid
@@ -33,8 +35,7 @@ LIMIT %s
 
 
 def load_testset(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8-sig") as f:
-        rows = [r for r in csv.DictReader(f) if (r.get("question") or "").strip()]
+    rows = [r for r in load_rows(path) if (r.get("question") or "").strip()]
     for r in rows:
         r["gold"] = [g.strip() for g in (r.get("gold_chunk_ids") or "").split("|") if g.strip()]
     return [r for r in rows if r["gold"]]

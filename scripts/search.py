@@ -18,9 +18,11 @@ from pathlib import Path
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app.core.config import settings  # noqa: E402
 from app.rag.embed import embed_texts  # noqa: E402
+from csvutil import load_rows  # noqa: E402
 
 SQL = """
 SELECT uid, 1 - (embedding <=> %s::vector) AS score, content
@@ -59,14 +61,13 @@ def main() -> None:
 
     if args.csv:
         path = Path(args.csv)
-        with path.open(encoding="utf-8-sig") as f:
-            for row in csv.DictReader(f):
-                q = (row.get("question") or "").strip()
-                if not q:
-                    continue
-                print(f"\n[Q{row.get('qid', '?')}] difficulty={row.get('difficulty', '')} "
-                      f"当前gold={row.get('gold_chunk_ids', '') or '(空)'}")
-                show(q, search(q, args.topk, args.cfg), args.width)
+        for row in load_rows(path):
+            q = (row.get("question") or "").strip()
+            if not q:
+                continue
+            print(f"\n[Q{row.get('qid', '?')}] difficulty={row.get('difficulty', '')} "
+                  f"当前gold={row.get('gold_chunk_ids', '') or '(空)'}")
+            show(q, search(q, args.topk, args.cfg), args.width)
         return
 
     if not args.question:

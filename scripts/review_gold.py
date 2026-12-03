@@ -13,13 +13,15 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import sys
 from pathlib import Path
 
 import psycopg
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from csvutil import load_rows  # noqa: E402
 
 from app.core.config import settings  # noqa: E402
 from app.rag.embed import embed_texts  # noqa: E402
@@ -48,8 +50,7 @@ def main() -> None:
     if not args.out:
         args.out = "eval/consistency_check.md" if args.sample else "eval/gold_review.md"
 
-    with Path(args.testset).open(encoding="utf-8-sig") as f:
-        rows = [r for r in csv.DictReader(f) if (r.get("question") or "").strip()]
+    rows = [r for r in load_rows(args.testset) if (r.get("question") or "").strip()]
 
     if args.sample:
         import random
