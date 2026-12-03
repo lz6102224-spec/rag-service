@@ -9,3 +9,5 @@ eval/retrieval_preview.txt
 results/*.csv
 .DS_Store
 data/raw/*.txt
+eval/gold_review.md
+eval/consistency_check.md
