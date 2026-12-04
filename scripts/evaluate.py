@@ -74,7 +74,7 @@ def summarize(results: list[dict], group_key: str | None = None) -> dict[str, tu
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cfg", default="default")
+    ap.add_argument("--cfg", default="B")
     ap.add_argument("-k", "--topk", type=int, default=5)
     ap.add_argument("--testset", default="eval/testset.csv")
     ap.add_argument("--out", help="把逐题结果写到 csv")

@@ -7,6 +7,9 @@ data/_discarded/
 data/_tmp_pdf/
 eval/retrieval_preview.txt
 results/*.csv
+# 实验结果是交付物，要进仓库
+!results/grid*.csv
+!results/conditional_rerank.csv
 .DS_Store
 data/raw/*.txt
 eval/gold_review.md

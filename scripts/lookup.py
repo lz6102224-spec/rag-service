@@ -66,7 +66,7 @@ def main() -> None:
     ap.add_argument("words", nargs="+", help="关键词，多个表示同时包含")
     ap.add_argument("-n", "--limit", type=int, default=12, help="最多列出几条")
     ap.add_argument("--width", type=int, default=90, help="每条显示多少字")
-    ap.add_argument("--cfg", default="default")
+    ap.add_argument("--cfg", default="B")
     ap.add_argument("--uid", action="store_true", help="只输出 uid 列表")
     ap.add_argument("--near", type=int, default=0,
                     help="连带显示相邻 N 片（应对切片把药名和剂量切开的情况）")

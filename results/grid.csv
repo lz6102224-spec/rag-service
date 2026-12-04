@@ -1,0 +1,9 @@
+﻿split,group,cfg,size,overlap,rerank,n,gold_mode,hit@5,mrr@5,p95_ms,mean_ms
+dev,A,A,256,0,0,35,overlap,0.8857,0.7081,1192,1083
+dev,B,B,512,64,0,35,overlap,0.9429,0.7105,1187,1074
+dev,C,B,512,64,1,35,overlap,0.9143,0.5995,2169,2078
+dev,D,D,1024,128,1,35,overlap,0.9429,0.7810,2512,2175
+holdout,A,A,256,0,0,15,overlap,0.8000,0.6056,1152,1081
+holdout,B,B,512,64,0,15,overlap,0.9333,0.8333,1184,1059
+holdout,C,B,512,64,1,15,overlap,1.0000,0.8300,2196,2082
+holdout,D,D,1024,128,1,15,overlap,0.9333,0.8500,2278,2144

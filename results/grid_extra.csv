@@ -1,0 +1,5 @@
+﻿split,group,cfg,size,overlap,rerank,n,gold_mode,hit@5,mrr@5,p95_ms,mean_ms
+dev,D-,D,1024,128,0,35,overlap,0.9143,0.7638,1124,1063
+dev,B+,B,512,64,1,35,overlap,0.9143,0.5995,2176,2087
+holdout,D-,D,1024,128,0,15,overlap,0.8667,0.8167,1140,1053
+holdout,B+,B,512,64,1,15,overlap,1.0000,0.8300,2238,2077

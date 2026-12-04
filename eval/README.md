@@ -73,7 +73,9 @@ python scripts/ingest.py --size 1024 --overlap 128 --cfg D
 
 检索时必须带 `WHERE cfg = 'B'`，否则会把四组切片混在一起算，指标没有意义。
 
-**日常只用 `default`**，W1 标 gold 也是对着 `default` 标的。清理实验数据：`DELETE FROM chunks WHERE cfg <> 'default';`
+**日常只用 `B`**，W1 标 gold 也是对着 `B` 标的。清理实验数据：`DELETE FROM chunks WHERE cfg NOT IN ('A','B','D');`
+
+⚠️ **gold uid 只在 512/64 这组参数下有意义。** 换成 A 组（256/0）后 `#0569` 指向完全不同的文字，直接拿去评测会得到 hit@5 = 0.000。跨粒度评测必须先把 uid 还原成原文区间再映射，见 `scripts/grid.py` 的 `span_of_uid()` / `map_gold()`，以及 `results/grid.md` 第 7 节。
 
 ## 4. 四类问法配比
 
@@ -88,7 +90,7 @@ python scripts/ingest.py --size 1024 --overlap 128 --cfg D
 
 ## 5. 评测指标：为什么不能用 hit@5
 
-W1 基线（cfg=default，711 片）实测：
+W1 基线（cfg=B，711 片）实测：
 
 | k | hit@k | 直接问 | 口语问 | 带噪问 | 跨条款问 | 可用性 |
 |---|---|---|---|---|---|---|

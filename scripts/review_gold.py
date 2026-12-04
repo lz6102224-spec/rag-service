@@ -37,7 +37,7 @@ TEXT_SQL = "SELECT content FROM chunks WHERE cfg = %s AND uid = %s"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cfg", default="default")
+    ap.add_argument("--cfg", default="B")
     ap.add_argument("-k", "--topk", type=int, default=5)
     ap.add_argument("--testset", default="eval/testset.csv")
     ap.add_argument("--out", help="输出路径，默认 gold_review.md；抽样时默认 consistency_check.md")

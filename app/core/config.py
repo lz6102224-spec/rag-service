@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     emb_api_key: str
     emb_model: str = "text-embedding-v3"
     emb_dim: int = 1024
+    rerank_model: str = "gte-rerank-v2"
     llm_model: str = "qwen-plus"
 
 

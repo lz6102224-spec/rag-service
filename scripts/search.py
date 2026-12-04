@@ -55,7 +55,7 @@ def main() -> None:
     ap.add_argument("question", nargs="?", help="单条查询")
     ap.add_argument("--csv", help="批量：对 testset.csv 每行查询")
     ap.add_argument("-k", "--topk", type=int, default=10)
-    ap.add_argument("--cfg", default="default")
+    ap.add_argument("--cfg", default="B")
     ap.add_argument("--width", type=int, default=180, help="每片显示多少字")
     args = ap.parse_args()
 
