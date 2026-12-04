@@ -1,9 +1,9 @@
 """向量化：走 DashScope 的 OpenAI 兼容接口，批量 + 重试。"""
 
-import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from app.core.config import settings
+from app.core.http import client
 
 BATCH_SIZE = 10
 
@@ -14,11 +14,10 @@ BATCH_SIZE = 10
     reraise=True,
 )
 def _embed_batch(texts: list[str]) -> list[list[float]]:
-    r = httpx.post(
+    r = client.post(
         f"{settings.emb_base_url}/embeddings",
         headers={"Authorization": f"Bearer {settings.emb_api_key}"},
         json={"model": settings.emb_model, "input": texts},
-        timeout=60,
     )
     r.raise_for_status()
     data = sorted(r.json()["data"], key=lambda d: d["index"])

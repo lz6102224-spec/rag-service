@@ -17,6 +17,7 @@ import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from app.core.config import settings
+from app.core.http import client
 
 RERANK_URL = "https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank"
 
@@ -34,7 +35,7 @@ def rerank(query: str, docs: list[str], top_n: int | None = None) -> list[tuple[
     if not docs:
         return []
 
-    r = httpx.post(
+    r = client.post(
         RERANK_URL,
         headers={
             "Authorization": f"Bearer {settings.emb_api_key}",
@@ -45,7 +46,6 @@ def rerank(query: str, docs: list[str], top_n: int | None = None) -> list[tuple[
             "input": {"query": query, "documents": docs},
             "parameters": {"return_documents": False, "top_n": top_n or len(docs)},
         },
-        timeout=30,
     )
     r.raise_for_status()
     results = r.json()["output"]["results"]
