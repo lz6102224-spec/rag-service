@@ -167,7 +167,8 @@ python scripts/search.py "二甲双胍起始剂量" -k 5        # 单条检索
 python scripts/lookup.py 二甲双胍 --near 2              # 字面穷举定位（标 gold 用）
 python scripts/evaluate.py -k 1                        # 跑评测
 python scripts/review_gold.py --only-suspect           # 复核 gold
-python scripts/review_gold.py --sample 20 --seed 16    # 一致性检验（盲测）
+python scripts/review_gold.py --sample 20 --seed 16    # 生成盲测卷
+python scripts/check_consistency.py                    # 填完后算一致率 + 列分歧
 python scripts/ingest.py --size 256 --overlap 0 --cfg A  # 换切片参数入库，cfg 隔离
 
 # 四组对比实验
