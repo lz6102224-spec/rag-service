@@ -75,7 +75,13 @@ curl -N -X POST 127.0.0.1:8000/chat -H "Content-Type: application/json" \
   -d '{"question":"二甲双胍的起始剂量是多少","k":3}'
 ```
 
-`-N` 关掉 curl 缓冲，能看到字一个个出来。三个事件：
+`-N` 关掉 curl 缓冲，能看到字一个个出来。
+
+> ⚠️ **Windows / Git Bash 用户：上面这条 curl 会返回 400 `There was an error parsing the body`。**
+> 原因不是服务写错了，是 Windows 的 `curl.exe` 是原生程序，Git Bash 把命令行参数交给它时按系统代码页（cp936/GBK）转码，中文到了服务端就不是合法 UTF-8，JSON 解析失败。
+> 用 `python scripts/ask.py "问题"` 代替（源码 UTF-8，httpx 按 UTF-8 编码，绕开这层转换）；非要 curl 就把 body 写进 UTF-8 文件再 `--data-binary @q.json`。
+
+三个事件：
 
 ```
 data: {"type":"refs","items":[{"n":1,"uid":"pharmacotherapy#0568","score":0.68,"head":"…"}]}
@@ -163,6 +169,7 @@ python scripts/evaluate.py -k 1
 ## 常用命令
 
 ```bash
+python scripts/ask.py "二甲双胍的起始剂量是多少" -k 3  # 问一句，流式看回答 + 引用
 python scripts/search.py "二甲双胍起始剂量" -k 5        # 单条检索
 python scripts/lookup.py 二甲双胍 --near 2              # 字面穷举定位（标 gold 用）
 python scripts/evaluate.py -k 1                        # 跑评测
